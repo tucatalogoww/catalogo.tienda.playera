@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Tropical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --arena: #e8b478;
+            --arena-oscura: #d99d5c;
+            --sol: #e64d2e;
+            --mar: #1d6f72;
+            --mar-profundo: #145255;
+            --tinta: #141414;
+            --crema: #fff6df;
+            --amarillo: #f6c945;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--arena);
+            background-image:
+                radial-gradient(circle at 50% 130px, rgba(230, 77, 46, 0.22) 0%, rgba(230, 77, 46, 0) 52%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(20, 20, 20, 0.025) 0px,
+                    rgba(20, 20, 20, 0.025) 2px,
+                    transparent 2px,
+                    transparent 9px
+                );
+            color: var(--tinta);
+            font-family: "Plus Jakarta Sans", sans-serif;
+            min-height: 100vh;
+            padding-bottom: 5.5rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .fondo-ilustrado {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .nube-trazo {
+            position: absolute;
+            top: 42px;
+            width: 96px;
+            height: 36px;
+            opacity: 0.85;
+            animation: derivaNube 14s ease-in-out infinite;
+        }
+
+        .nube-trazo.n1 {
+            left: 14%;
+        }
+
+        .nube-trazo.n2 {
+            right: 14%;
+            animation-delay: -6s;
+        }
+
+        @keyframes derivaNube {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .aves-silueta {
+            position: absolute;
+            top: 175px;
+            left: 50%;
+            width: 150px;
+            height: 45px;
+            transform: translateX(-50%);
+            opacity: 0.75;
+        }
+
+        .escena-top {
+            position: relative;
+            padding: 2rem 1rem 1.4rem;
+            text-align: center;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .sol-atardecer {
+            position: relative;
+            width: 154px;
+            height: 154px;
+            background: var(--sol);
+            border-radius: 50%;
+            border: 3px solid var(--tinta);
+            box-shadow: 4px 4px 0 var(--tinta), 0 0 0 8px rgba(246, 201, 69, 0.25);
+            margin: 0 auto 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: pulsoSol 5s ease-in-out infinite;
+        }
+
+        @keyframes pulsoSol {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.035); }
+        }
+
+        .palmera {
+            position: absolute;
+            top: -10px;
+            width: 112px;
+            height: 112px;
+            pointer-events: none;
+            transform-origin: top center;
+            z-index: 2;
+        }
+
+        .palmera.izq {
+            left: -16px;
+            animation: brisaIzq 4.5s ease-in-out infinite;
+        }
+
+        .palmera.der {
+            right: -16px;
+            animation: brisaDer 4.5s ease-in-out 1.2s infinite;
+        }
+
+        @keyframes brisaIzq {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        @keyframes brisaDer {
+            0%, 100% { transform: scaleX(-1) rotate(0deg); }
+            50% { transform: scaleX(-1) rotate(-3.5deg); }
+        }
+
+        .titulo-marca {
+            font-family: "Permanent Marker", cursive;
+            font-size: clamp(1.55rem, 5.8vw, 2.45rem);
+            color: var(--amarillo);
+            -webkit-text-stroke: 1.3px var(--tinta);
+            text-shadow: 3px 3px 0 var(--tinta);
+            letter-spacing: 1px;
+            line-height: 1.05;
+            padding: 0 0.35rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .logo-img {
+            max-width: 128px;
+            max-height: 64px;
+            object-fit: contain;
+            border: 2.5px solid var(--tinta);
+            border-radius: 12px;
+            background: var(--crema);
+            padding: 0.25rem;
+            box-shadow: 3px 3px 0 var(--tinta);
+            position: relative;
+            z-index: 3;
+        }
+
+        .aviso-tap {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            background: var(--crema);
+            border: 2px solid var(--tinta);
+            border-radius: 999px;
+            box-shadow: 2px 2px 0 var(--tinta);
+            font-size: 0.82rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 3;
+        }
+
+        .buscador-wrap {
+            max-width: 540px;
+            margin: 0.5rem auto 1.4rem;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .buscador-input {
+            width: 100%;
+            padding: 0.8rem 1.1rem;
+            border-radius: 14px;
+            border: 2.5px solid var(--tinta);
+            background: var(--crema);
+            color: var(--tinta);
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 4px 4px 0 var(--tinta);
+            outline: none;
+        }
+
+        .buscador-input:focus {
+            background: #ffffff;
+        }
+
+        .grid-catalogo {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) {
+            .grid-catalogo {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.4rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-catalogo {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .tarjeta {
+            background: var(--crema);
+            border: 2.5px solid var(--tinta);
+            border-radius: 18px;
+            padding: 0.65rem;
+            box-shadow: 4px 4px 0 var(--tinta);
+            text-decoration: none;
+            color: var(--tinta);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tarjeta:hover, .tarjeta:active {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--tinta);
+        }
+
+        .marco-foto {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 13px;
+            border: 2px solid var(--tinta);
+            overflow: hidden;
+            background: #222222;
+            position: relative;
+        }
+
+        .marco-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease, opacity 0.2s ease;
+        }
+
+        .tarjeta:hover .marco-foto img {
+            transform: scale(1.07);
+        }
+
+        .indicadores {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            background: rgba(20, 20, 20, 0.7);
+            padding: 3px 6px;
+            border-radius: 999px;
+        }
+
+        .punto {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .punto.activo {
+            background: var(--amarillo);
+        }
+
+        .nombre-prod {
+            margin-top: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .etiqueta-wa {
+            margin-top: 0.45rem;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--sol);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .mar-inferior {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 54px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .pie-texto {
+            position: fixed;
+            bottom: 6px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--crema);
+            z-index: 11;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fondo-ilustrado">
+        <svg class="nube-trazo n1" viewBox="0 0 110 42">
+            <path d="M16 32 H88 C95 32 100 27 100 21 C100 15 95 11 89 11 C86 5 80 2 73 2 C65 2 59 7 57 14 C54 12 50 11 46 11 C38 11 32 16 31 22 H16 C11 22 8 25 8 27 C8 30 11 32 16 32 Z" fill="#fff6df" stroke="#141414" stroke-width="2.5"/>
+        </svg>
+        <svg class="nube-trazo n2" viewBox="0 0 110 42">
+            <path d="M16 32 H88 C95 32 100 27 100 21 C100 15 95 11 89 11 C86 5 80 2 73 2 C65 2 59 7 57 14 C54 12 50 11 46 11 C38 11 32 16 31 22 H16 C11 22 8 25 8 27 C8 30 11 32 16 32 Z" fill="#fff6df" stroke="#141414" stroke-width="2.5"/>
+        </svg>
+        <svg class="aves-silueta" viewBox="0 0 160 50" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round">
+            <path d="M22 26 Q32 16 42 26 Q52 16 62 26"/>
+            <path d="M78 18 Q86 10 94 18 Q102 10 110 18"/>
+            <path d="M114 30 Q121 23 128 30 Q135 23 142 30"/>
+        </svg>
+    </div>
+
+    <header class="escena-top">
+        <svg class="palmera izq" viewBox="0 0 120 120" fill="#141414">
+            <path d="M18 110 Q28 55 55 25 L62 30 Q36 58 26 110 Z"/>
+            <path d="M55 25 Q25 12 6 32 Q28 28 55 25 Z"/>
+            <path d="M55 25 Q35 2 12 10 Q35 14 55 25 Z"/>
+            <path d="M55 25 Q78 8 102 22 Q78 20 55 25 Z"/>
+            <path d="M55 25 Q84 26 98 48 Q76 36 55 25 Z"/>
+        </svg>
+        <svg class="palmera der" viewBox="0 0 120 120" fill="#141414">
+            <path d="M18 110 Q28 55 55 25 L62 30 Q36 58 26 110 Z"/>
+            <path d="M55 25 Q25 12 6 32 Q28 28 55 25 Z"/>
+            <path d="M55 25 Q35 2 12 10 Q35 14 55 25 Z"/>
+            <path d="M55 25 Q78 8 102 22 Q78 20 55 25 Z"/>
+            <path d="M55 25 Q84 26 98 48 Q76 36 55 25 Z"/>
+        </svg>
+
+        <div class="sol-atardecer" id="zonaMarca"></div>
+        <p class="aviso-tap" id="subtituloMarca"></p>
+    </header>
+
+    <div class="buscador-wrap">
+        <input type="text" id="buscador" class="buscador-input" placeholder="Buscar gorros, chanclas, lentes...">
+    </div>
+
+    <main class="grid-catalogo" id="gridCatalogo"></main>
+
+    <svg class="mar-inferior" viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <path d="M0 16 Q75 4 150 16 T300 16 T450 16 T600 16 T750 16 T900 16 T1050 16 T1200 16 V60 H0 Z" fill="#1d6f72" stroke="#141414" stroke-width="3"/>
+        <path d="M0 28 Q60 18 120 28 T240 28 T360 28 T480 28 T600 28 T720 28 T840 28 T960 28 T1080 28 T1200 28" fill="none" stroke="#fff6df" stroke-width="2" opacity="0.45"/>
+    </svg>
+    <footer class="pie-texto" id="piePagina"></footer>
+
+    <script>
+        // ======================================================
+        // 1. CONFIGURACIÓN (EDITA AQUÍ)
+        // ======================================================
+        const CONFIG = {
+            nombreMarca: "SOL Y BRISA",
+            logoDirecto: "", // URL directa (.jpg o .png) si quieres logo
+            subtitulo: "Toca cualquier producto para consultar por WhatsApp",
+            whatsapp: "584242277396" // Código de país + número sin + ni espacios
+        };
+
+        // ======================================================
+        // 2. PRODUCTOS (EDITA NOMBRES Y AGRUPA 2 FOTOS SI QUIERES)
+        // Ejemplo de 2 fotos: imagenes: ["url1", "url2"]
+        // ======================================================
+        const PRODUCTOS = [
+            {
+                nombre: "Visera deportiva abierta para mujer",
+                imagenes: ["https://i.ibb.co/TMTFB0mW/IMG-6200.png"]
+            },
+            {
+                nombre: "Gorra abierta para mujer",
+                imagenes: ["https://i.ibb.co/Z675P829/IMG-6203.png"]
+            },
+            {
+                nombre: "Gorra trucker para hombre",
+                imagenes: ["https://i.ibb.co/p6bkNS7y/IMG-6201.png"]
+            },
+            {
+                nombre: "Sombrero tipo bucket unisex",
+                imagenes: ["https://i.ibb.co/zTMCXLZc/IMG-6202.png"]
+            },
+            {
+                nombre: "Lentes deportivos envolventes unisex",
+                imagenes: ["https://i.ibb.co/GfvDXv7z/IMG-6197.png"]
+            },
+            {
+                nombre: "Lentes Cat.eye para mujer",
+                imagenes: ["https://i.ibb.co/mrpkDMfq/IMG-6199.png"]
+            },
+            {
+                nombre: "Lentes estilo aviador para hombre",
+                imagenes: ["https://i.ibb.co/RpZ9kHnG/IMG-6198.png"]
+            },
+            {
+                nombre: "Lentes estilo Wayfarer unisex",
+                imagenes: ["https://i.ibb.co/fVrszjkn/IMG-6195.png"]
+            },
+            {
+                nombre: "Escarpines acuaticos unisex",
+                imagenes: ["https://i.ibb.co/wrF4LdF3/IMG-6196.png"]
+            },
+            {
+                nombre: "Sandalia de tiras cruzadas para mujer",
+                imagenes: ["https://i.ibb.co/PZ0QGC53/IMG-6194.png"]
+            },
+            {
+                nombre: "Sansalias Slide para hombre",
+                imagenes: ["https://i.ibb.co/3YY6YkTF/IMG-6193.png"]
+            },
+            {
+                nombre: "Chanclas EVA unisex",
+                imagenes: ["https://i.ibb.co/hJpNRKwN/IMG-6192.png"]
+            }
+        ];
+
+        // ======================================================
+        // 3. MOTOR DEL CATÁLOGO
+        // ======================================================
+        document.title = CONFIG.nombreMarca + " — Catálogo";
+        document.getElementById("subtituloMarca").textContent = CONFIG.subtitulo;
+        document.getElementById("piePagina").textContent = CONFIG.nombreMarca + " · Catálogo Conceptual";
+
+        const zonaMarca = document.getElementById("zonaMarca");
+        if (CONFIG.logoDirecto) {
+            const logo = document.createElement("img");
+            logo.src = CONFIG.logoDirecto;
+            logo.alt = CONFIG.nombreMarca;
+            logo.className = "logo-img";
+            zonaMarca.appendChild(logo);
+        } else {
+            const h1 = document.createElement("h1");
+            h1.className = "titulo-marca";
+            h1.textContent = CONFIG.nombreMarca;
+            zonaMarca.appendChild(h1);
+        }
+
+        const grid = document.getElementById("gridCatalogo");
+
+        PRODUCTOS.forEach(function(prod) {
+            const imgPrincipal = prod.imagenes[0] || "";
+            const textoWa = "Hola, estoy interesado en el producto " + prod.nombre + " de " + CONFIG.nombreMarca + ". Link: " + imgPrincipal;
+            const urlWa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(textoWa);
+
+            const card = document.createElement("a");
+            card.href = urlWa;
+            card.target = "_blank";
+            card.className = "tarjeta";
+            card.setAttribute("data-buscar", prod.nombre.toLowerCase());
+
+            const marco = document.createElement("div");
+            marco.className = "marco-foto";
+
+            const img = document.createElement("img");
+            img.src = imgPrincipal;
+            img.alt = prod.nombre;
+            marco.appendChild(img);
+
+            const multi = prod.imagenes.length > 1;
+            let puntos = [];
+
+            if (multi) {
+                const ind = document.createElement("div");
+                ind.className = "indicadores";
+                prod.imagenes.forEach(function(_, i) {
+                    const p = document.createElement("span");
+                    p.className = i === 0 ? "punto activo" : "punto";
+                    ind.appendChild(p);
+                    puntos.push(p);
+                });
+                marco.appendChild(ind);
+            }
+
+            const titulo = document.createElement("h2");
+            titulo.className = "nombre-prod";
+            titulo.textContent = prod.nombre;
+
+            const waTag = document.createElement("span");
+            waTag.className = "etiqueta-wa";
+            waTag.textContent = "Pedir por WhatsApp";
+
+            card.appendChild(marco);
+            card.appendChild(titulo);
+            card.appendChild(waTag);
+            grid.appendChild(card);
+
+            if (multi) {
+                let idxActual = 0;
+                setInterval(function() {
+                    idxActual = (idxActual + 1) % prod.imagenes.length;
+                    img.style.opacity = "0";
+                    setTimeout(function() {
+                        img.src = prod.imagenes[idxActual];
+                        img.style.opacity = "1";
+                        puntos.forEach(function(p, i) {
+                            if (i === idxActual) {
+                                p.classList.add("activo");
+                            } else {
+                                p.classList.remove("activo");
+                            }
+                        });
+                    }, 200);
+                }, 3200);
+            }
+        });
+
+        document.getElementById("buscador").addEventListener("input", function(e) {
+            const termino = e.target.value.toLowerCase().trim();
+            const tarjetas = document.querySelectorAll(".tarjeta");
+            tarjetas.forEach(function(card) {
+                const texto = card.getAttribute("data-buscar") || "";
+                card.style.display = texto.indexOf(termino) !== -1 ? "flex" : "none";
+            });
+        });
+    </script>
+</body>
+</html>
